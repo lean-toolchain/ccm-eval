@@ -1,0 +1,6 @@
+# Labels for arXiv 2602.05095 (AxiomMath/dead-ends @ 80fc912).
+# by: claude — checked by reading Deadends/solution.lean; not yet reviewed by a human.
+by: claude (source check, unreviewed)
+labels:
+  "Theorem 1.1": missing      # no error term O(X/sqrt(log X)) and no numeric constant anywhere in the Lean code
+  "Theorem 1.2": weakened     # only convergence of D_b(X)/X to an explicit formula; no error term

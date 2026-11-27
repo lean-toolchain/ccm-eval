@@ -1,0 +1,14 @@
+# Papers with a public Lean formalization. Commits are pinned for reproducibility.
+# formalization.yaml (when the repo has one) is the authors' own declaration of what was formalized.
+- { id: dead-ends,            arxiv: "2602.05095", repo: AxiomMath/dead-ends,            commit: 80fc9124841a1f37a167d227d00780479d04f701 }
+- { id: quadratic-dinv,       arxiv: "2604.13238", repo: AxiomMath/quadratic-dinv,       commit: 0cf4aefe1accd06a1a862fad2b7bcd7af914728d }
+- { id: berkovich-uncu,       arxiv: "2608.05142", repo: AxiomMath/BerkovichUncu,        commit: 4edf19b8d83fbed7a54dd0e1adc39af7ffb3cf47 }
+- { id: record-compositions,  arxiv: "2607.12873", repo: AxiomMath/record-compositions,  commit: b1067cc48c378499be944d693c1665e5e9abd18e }
+- { id: fel-polynomial,       arxiv: "2602.03716", repo: AxiomMath/fel-polynomial,       commit: 0d2b549fc6c999c22628b37d4c5fca05ab5baa8d }
+- { id: lattice-triangle,     arxiv: "2603.23928", repo: AxiomMath/lattice-triangle,     commit: 102f7c7e511c65080ae26639c04af2d4c2571b4c }
+- { id: parity-differential,  arxiv: "2602.03722", repo: AxiomMath/parity-differential,  commit: 2b7f353175cfded199801b845041b663ff67bad1 }
+- { id: andrews-dhar,         arxiv: "2606.05117", repo: AxiomMath/andrews_dhar_problem, commit: 83da63f4cfb460406c4d24c106bc9e476e7aff87 }
+- { id: partition-polynomial, arxiv: "2605.21718", repo: AxiomMath/PartitionPolynomial,  commit: b2a9e8d75cc76e5c432f15f668c18826a9abab80 }
+- { id: biswal,               arxiv: "2604.25246", repo: AxiomMath/Biswal,               commit: 62c945fb6c06ac2f915bbfd7521e6c807e47e92a }
+- { id: qbinomial-trace,      arxiv: "2608.00323", repo: AxiomMath/QBinomialTrace,       commit: 78101ae7e977d8c415c05bf7c3aafd548120ca8f }
+- { id: partial-regularity,   arxiv: "2602.05090", repo: AxiomMath/partial-regularity,   commit: 90e9fef30ec4deaab84034917424b011f4341ec7 }

@@ -1,0 +1,32 @@
+# ccm-eval
+
+Evaluation of [Claim Coverage Map](https://github.com/lean-toolchain/claim-coverage-map) on papers with public Lean formalizations.
+
+The workflow references the action as `lean-toolchain/claim-coverage-map@main`, so a change pushed to ccm is evaluated on the next run. Every result records the ccm version and commit it ran with.
+
+## Run
+
+Actions → **Evaluate ccm** → *Run workflow* (requires the `ANTHROPIC_API_KEY` secret). Inputs:
+
+| Input | Default | |
+|---|---|---|
+| `model` | `claude-sonnet-5-5` | judge model |
+| `papers` | all | comma-separated ids from `papers.yaml` |
+| `author-links` | `false` | `false` = blind mode |
+
+Each paper runs as its own job (`ccm-<id>` artifact with the report). The **score** job writes the metrics to the run summary and the `eval-results` artifact.
+
+## Method
+
+- **Blind mode**: ccm ignores author declarations (`formalization.yaml`, blueprint, docstrings), like an independent reviewer.
+- **Labels**, in priority order: human labels in [`labels/`](labels/), then the authors' own `formalization.yaml` in the paper repository (results it lists = formalized; results it does not list = not declared).
+- **Metrics** (targets from the ccm PRD):
+  - main-result gaps caught as `missing` / `corollary_only` (≥ 90%)
+  - automatic `verified` not backed by the label (≤ 2%)
+  - declared-formalized results that ccm found, share left for human review
+
+Author-derived labels are a proxy — a result missing from `formalization.yaml` might still be formalized. Add human labels to make the scores authoritative.
+
+## Papers
+
+[`papers.yaml`](papers.yaml): 12 AxiomMath formalizations (Lean 4.26–4.36), commits pinned.

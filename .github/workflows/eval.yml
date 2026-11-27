@@ -1,0 +1,91 @@
+name: Evaluate ccm
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Judge model
+        default: claude-sonnet-5-5
+      papers:
+        description: Comma-separated paper ids to run (empty = all in papers.yaml)
+        default: ""
+      author-links:
+        description: '"false" = blind mode (scored against authors'' formalization.yaml)'
+        default: "false"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: m
+        env:
+          FILTER: ${{ inputs.papers }}
+        run: |
+          matrix=$(yq -o=json -I=0 '.' papers.yaml | jq -c --arg f "$FILTER" '
+            ($f | split(",") | map(select(length > 0))) as $ids
+            | map(select(($ids | length) == 0 or (.id as $i | $ids | index($i))))')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "$matrix" | jq -r '.[].id'
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        paper: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.paper.id }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ matrix.paper.repo }}
+          ref: ${{ matrix.paper.commit }}
+          path: target
+      - uses: lean-toolchain/claim-coverage-map@main
+        with:
+          working-directory: target
+          paper: ${{ matrix.paper.arxiv }}
+          model: ${{ inputs.model }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          author-links: ${{ inputs.author-links }}
+          artifact-name: ccm-${{ matrix.paper.id }}
+          comment: "false"
+          release-assets: "false"
+
+  score:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: ccm-*
+          path: results
+      - name: Fetch authors' formalization.yaml
+        run: |
+          mkdir -p results/author
+          yq -o=json -I=0 '.[]' papers.yaml | while read -r p; do
+            id=$(jq -r .id <<<"$p"); repo=$(jq -r .repo <<<"$p"); sha=$(jq -r .commit <<<"$p")
+            curl -fsSL "https://raw.githubusercontent.com/$repo/$sha/formalization.yaml" -o "results/author/$id.yaml" || rm -f "results/author/$id.yaml"
+          done
+          ls results results/author
+      - name: Score
+        run: |
+          npm install --no-save yaml@2 >/dev/null
+          node scripts/score.mjs results papers.yaml labels > results.md
+          cat results.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: eval-results
+          path: |
+            results.md
+            results/
