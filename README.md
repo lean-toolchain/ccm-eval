@@ -6,11 +6,12 @@ The workflow references the action as `lean-toolchain/claim-coverage-map@main`, 
 
 ## Run
 
-Actions → **Evaluate ccm** → *Run workflow* (requires the `ANTHROPIC_API_KEY` secret). Inputs:
+Actions → **Evaluate ccm** → *Run workflow*. Requires the `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` secret, matching `provider`. Inputs:
 
 | Input | Default | |
 |---|---|---|
-| `model` | `claude-sonnet-5-5` | judge model |
+| `provider` | `anthropic-api` | `anthropic-api` or `openai-compatible` (OpenAI API) |
+| `model` | `claude-sonnet-5-5` | judge model ID |
 | `papers` | all | comma-separated ids from `papers.yaml` |
 | `author-links` | `false` | `false` = blind mode |
 

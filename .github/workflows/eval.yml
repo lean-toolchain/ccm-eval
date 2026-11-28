@@ -2,8 +2,13 @@ name: Evaluate ccm
 on:
   workflow_dispatch:
     inputs:
+      provider:
+        description: Judge provider
+        type: choice
+        options: [anthropic-api, openai-compatible]
+        default: anthropic-api
       model:
-        description: Judge model
+        description: Judge model ID
         default: claude-sonnet-5-5
       papers:
         description: Comma-separated paper ids to run (empty = all in papers.yaml)
@@ -54,7 +59,9 @@ jobs:
           working-directory: target
           paper: ${{ matrix.paper.arxiv }}
           model: ${{ inputs.model }}
-          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          provider: ${{ inputs.provider }}
+          anthropic-api-key: ${{ inputs.provider == 'anthropic-api' && secrets.ANTHROPIC_API_KEY || '' }}
+          openai-api-key: ${{ inputs.provider == 'openai-compatible' && secrets.OPENAI_API_KEY || '' }}
           author-links: ${{ inputs.author-links }}
           artifact-name: ccm-${{ matrix.paper.id }}
           comment: "false"
