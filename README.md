@@ -21,7 +21,8 @@ Each paper runs as its own job (`ccm-<id>` artifact with the report). The **scor
 
 - **Blind mode**: ccm ignores author declarations (`formalization.yaml`, blueprint, docstrings), like an independent reviewer.
 - **Labels**, in priority order: human labels in [`labels/`](labels/), then the authors' own `formalization.yaml` in the paper repository (results it lists = formalized; results it does not list = not declared).
-- **Metrics** (targets from the ccm PRD):
+- **Primary metric — candidates**: ccm's job is to put the right Lean declarations in front of a human. Ground truth is the declarations the authors list in their own `formalization.yaml` (`lean:`); we measure how often they appear among ccm's candidates, and are judged related. Status labels are left to humans.
+- **Secondary metrics** (targets from the ccm PRD, proxy labels):
   - main-result gaps caught as `missing` / `corollary_only` (≥ 90%)
   - automatic `verified` not backed by the label (≤ 2%)
   - declared-formalized results that ccm found, share left for human review
@@ -30,4 +31,4 @@ Author-derived labels are a proxy — a result missing from `formalization.yaml`
 
 ## Papers
 
-[`papers.yaml`](papers.yaml): 12 AxiomMath formalizations (Lean 4.26–4.36), commits pinned.
+[`papers.yaml`](papers.yaml): 19 AxiomMath formalizations (Lean 4.26–4.36), commits pinned.

@@ -12,3 +12,10 @@
 - { id: biswal,               arxiv: "2604.25246", repo: AxiomMath/Biswal,               commit: 62c945fb6c06ac2f915bbfd7521e6c807e47e92a }
 - { id: qbinomial-trace,      arxiv: "2608.00323", repo: AxiomMath/QBinomialTrace,       commit: 78101ae7e977d8c415c05bf7c3aafd548120ca8f }
 - { id: partial-regularity,   arxiv: "2602.05090", repo: AxiomMath/partial-regularity,   commit: 90e9fef30ec4deaab84034917424b011f4341ec7 }
+- { id: challenge-3,          arxiv: "2606.15394", repo: AxiomMath/challenge_3,             commit: 0dd50ef5ec8003a9983cbf3d32b8dc1d29812453 }
+- { id: kaprekar4,            arxiv: "2606.20439", repo: AxiomMath/kaprekar4,               commit: f12933244588070ec6f1132b081a88e84201d8dd }
+- { id: riemann-jensen,       arxiv: "2610.38870", repo: AxiomMath/RiemannJensen,           commit: 99f4e82d63ea2decb9a671d7e49595b7f79dcee6 }
+- { id: log-narayana,         arxiv: "2611.13479", repo: AxiomMath/LogNarayana,             commit: cf3bd805578d9dfb6ce497f38a2751bd47327e2e }
+- { id: zeta-h123,            arxiv: "2606.16239", repo: AxiomMath/zeta-h123,               commit: 67f0d0bb66c95646c247d6d7118629f500d6c464 }
+- { id: hjo-a3-small,         arxiv: "2608.15219", repo: AxiomMath/HJOa3Small,              commit: ca38932c74e34e43610e4ad1e18123babd4eae10 }
+- { id: rr-a3,                arxiv: "2608.05480", repo: AxiomMath/RR_a3,                   commit: a732b1a5e38bba7af39a344ed627f903c79b0ba0 }
