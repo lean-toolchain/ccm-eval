@@ -11,6 +11,7 @@
 #   OUT       results directory               (default: .local/results)
 #   FORCE=1   rerun papers that already have a coverage.json
 #   AUTHOR_LINKS=1  let ccm read authors' declarations (default: blind)
+#   KEEP_BUILDS=1   keep each paper's work dir and .lake (default: deleted after the paper)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 CCM=${CCM:-../claim-coverage-map/dist/cli.js}
@@ -51,6 +52,8 @@ while read -r id arxiv repo sha; do
   else
     echo "   failed, see $OUT/logs/$id.log"; tail -3 "$OUT/logs/$id.log" | sed 's/^/   /'; fail=$((fail+1))
   fi
+  # Lean builds take several GB per paper: keep only one paper's worth on disk (KEEP_BUILDS=1 to keep)
+  [ -n "${KEEP_BUILDS:-}" ] || rm -rf "$work" "$dir/.lake"
 done <<<"$rows"
 
 echo "done: $ok ok, $fail failed"
