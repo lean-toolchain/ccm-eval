@@ -11,9 +11,13 @@ const papers = YAML.parse(readFileSync(papersFile, "utf8"));
 const KIND = { theorem: "Theorem", lemma: "Lemma", proposition: "Proposition", corollary: "Corollary" };
 const ABBR = { thm: "theorem", theorem: "theorem", lem: "lemma", lemma: "lemma", prop: "proposition", proposition: "proposition", cor: "corollary", corollary: "corollary" };
 const display = (c) => `${KIND[c.kind]} ${c.number}`;
+// "Theorem 1.2", "Theorem 1.2: ...", and "Paper title (Theorem 1.2, equation (8))"
 const parseRef = (s) => {
-  const m = /^([A-Za-z]+)\.?\s*~?([0-9A-Z]+(?:\.[0-9]+)*[a-z]?)(?=$|[\s:,;(.—–-])/.exec(String(s).trim());
-  return m && ABBR[m[1].toLowerCase()] ? `${KIND[ABBR[m[1].toLowerCase()]]} ${m[2]}` : null;
+  for (const m of String(s).matchAll(/(?:^|[\s(\[,;])([A-Za-z]+)\.?\s*~?([0-9]+(?:\.[0-9]+)*[a-z]?)(?=$|[\s:,;().—–-])/g)) {
+    const k = ABBR[m[1].toLowerCase()];
+    if (k) return `${KIND[k]} ${m[2]}`;
+  }
+  return null;
 };
 const FORMALIZED = new Set(["verified", "weakened", "assumed"]);
 const NOT_VERIFIED_STRICT = new Set(["missing", "corollary_only"]);
