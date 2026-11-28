@@ -22,7 +22,7 @@ const rows = [], failed = [], details = [];
 const tot = { mainGaps: 0, gapStrict: 0, gapLenient: 0, autoVerified: 0, falseVerified: 0, declared: 0, declaredFound: 0, results: 0, needsReview: 0 };
 
 for (const p of papers) {
-  const covPath = join(resultsDir, `ccm-${p.id}`, "coverage.json");
+  const covPath = [join(resultsDir, `ccm-${p.id}`, "out", "coverage.json"), join(resultsDir, `ccm-${p.id}`, "coverage.json")].find(existsSync) ?? "";
   if (!existsSync(covPath)) { failed.push(p.id); continue; }
   const cov = JSON.parse(readFileSync(covPath, "utf8"));
   // labels: human file first, then author formalization.yaml
