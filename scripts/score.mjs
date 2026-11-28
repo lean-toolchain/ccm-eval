@@ -20,7 +20,13 @@ const parseRef = (s) => {
   return null;
 };
 const stripRoot = (n) => String(n).replace(/^_root_\./, "");
-const sameDecl = (a, b) => { a = stripRoot(a); b = stripRoot(b); return a === b || a.endsWith("." + b) || b.endsWith("." + a); };
+// ccm writes same-named declarations from different modules as `name@Module`; then the module must match too
+const sameDecl = (a, b, bModule) => {
+  const [an, am] = String(a).split("@");
+  if (am && bModule && am !== bModule) return false;
+  a = stripRoot(an); b = stripRoot(b);
+  return a === b || a.endsWith("." + b) || b.endsWith("." + a);
+};
 const rec = { total: 0, found: 0, related: 0, notInPaper: 0 }, recRows = [];
 const FORMALIZED = new Set(["verified", "weakened", "assumed"]);
 const NOT_VERIFIED_STRICT = new Set(["missing", "corollary_only"]);
@@ -59,7 +65,7 @@ for (const p of papers) {
       if (!c) { rec.notInPaper++; recRows.push(`| ${p.id} | ${r} | \`${st.lean}\` | result not in this arXiv version (or not extracted) |`); continue; }
       rTot++; rec.total++;
       const v = verdicts.find((v) => v.claim_id === c.id);
-      const k = v?.candidates.find((k) => sameDecl(k.decl, st.lean));
+      const k = v?.candidates.find((k) => sameDecl(k.decl, st.lean, st.module));
       if (k) { rHit++; rec.found++; if (k.relation !== "unrelated" && k.relation !== "matches_other_claim") rec.related++; else recRows.push(`| ${p.id} | ${r} | \`${st.lean}\` | candidate, judged ${k.relation} |`); }
       else recRows.push(`| ${p.id} | ${r} | \`${st.lean}\` | **not among ${v?.candidates.length ?? 0} candidates** |`);
     }

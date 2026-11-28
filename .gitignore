@@ -1,3 +1,4 @@
 results/
 results.md
 node_modules/
+.local/

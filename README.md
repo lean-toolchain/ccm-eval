@@ -32,3 +32,17 @@ Author-derived labels are a proxy — a result missing from `formalization.yaml`
 ## Papers
 
 [`papers.yaml`](papers.yaml): 19 AxiomMath formalizations (Lean 4.26–4.36), commits pinned.
+
+## Running locally (Claude subscription)
+
+API runs cost money per token. To judge with your Claude subscription instead, run on your machine
+with the `claude` CLI logged in:
+
+```sh
+(cd ../claim-coverage-map && pnpm build)
+scripts/run-local.sh                     # every paper in papers.yaml
+scripts/run-local.sh biswal zeta-h123    # selected papers
+```
+
+Results and the score land in `.local/results/` (`results.md`). Finished papers are skipped;
+`FORCE=1` reruns them. Needs elan/lake; the first build of each paper downloads the Mathlib cache.
