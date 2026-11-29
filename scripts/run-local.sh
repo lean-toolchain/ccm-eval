@@ -6,7 +6,7 @@
 # env:
 #   CCM       path to ccm's dist/cli.js       (default: ../claim-coverage-map/dist/cli.js)
 #   PROVIDER  ccm judge provider              (default: claude-code)
-#   MODEL     model passed to the provider    (default: provider default)
+#   MODEL     model passed to the provider    (default: claude-opus-5-5 for claude-code)
 #   REPOS     where paper repos are cloned    (default: .local/repos)
 #   OUT       results directory               (default: .local/results)
 #   FORCE=1   rerun papers that already have a coverage.json
@@ -16,6 +16,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 CCM=${CCM:-../claim-coverage-map/dist/cli.js}
 PROVIDER=${PROVIDER:-claude-code}
+[ "$PROVIDER" = claude-code ] && MODEL=${MODEL:-claude-opus-5-5}
 REPOS=${REPOS:-.local/repos}
 OUT=${OUT:-.local/results}
 mkdir -p "$REPOS" "$OUT/author" "$OUT/logs"
